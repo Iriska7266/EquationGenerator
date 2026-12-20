@@ -1,0 +1,11 @@
+@font-face {
+    font-family: PoppinsSemiBold;
+    font-weight: bold;
+    src: url(../fonts/Poppins/Poppins-SemiBold.ttf);
+}
+
+@font-face {
+    font-family: PoppinsRegular;
+    font-weight: normal;
+    src: url(../fonts/Poppins/Poppins-Regular.ttf);
+}
