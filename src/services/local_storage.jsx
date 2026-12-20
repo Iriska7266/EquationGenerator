@@ -9,6 +9,8 @@ const SOLUTION_TYPES = new Set([
     'no-real-roots',
 ]);
 
+const MAX_HISTORY_SIZE = 10;
+
 export const getEquationsFromLS = () => {
     const storedHistory = localStorage.getItem(STORAGE_KEY);
 
@@ -61,7 +63,8 @@ export const setEquationToLS = (a, b, c, eqType, roots) => {
         solution: { type: eqType, roots },
     };
 
-    localStorage.setItem(STORAGE_KEY, JSON.stringify([entry, ...getEquationsFromLS()]));
+    const updatedHistory = [entry, ...getEquationsFromLS()].slice(0, MAX_HISTORY_SIZE);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedHistory));
 
     return entry;
 };

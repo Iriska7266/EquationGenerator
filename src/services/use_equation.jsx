@@ -92,9 +92,8 @@ export const useEquationHistory = () => {
     const [history, setHistory] = useState(getEquationsFromLS);
 
     const addEquation = (a, b, c, solution) => {
-        const entry = setEquationToLS(a, b, c, solution.type, getRoots(solution));
-        setHistory((currentHistory) => [entry, ...currentHistory]);
-        return entry;
+        setEquationToLS(a, b, c, solution.type, getRoots(solution));
+        setHistory(getEquationsFromLS());
     };
 
     const removeEquation = (id) => {
