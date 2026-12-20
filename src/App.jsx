@@ -28,6 +28,9 @@ function GeneratorPage () {
         solveVisibilityButtonRippling,
         handleSolveVisibilityToggle,
         history,
+        historyVisibility,
+        historyVisibilityButtonRippling,
+        handleHistoryVisibilityToggle,
     } = useEquation();
 
     return (
@@ -84,13 +87,13 @@ function GeneratorPage () {
                         <S.SolveHeader>
                             <div></div>
                             <S.SubTitle>Решение</S.SubTitle>
-                            <S.ToggleSolveButton
+                            <S.ToggleVisibilityButton
                                 className={solveVisibilityButtonRippling ? 'ripple' : ''}
                                 onClick={solution === null ? undefined : handleSolveVisibilityToggle}
                             >
-                                <S.ToggleSolveIcon src={solveVisibility ?  eyeSlashedIcon : eyeIcon}></S.ToggleSolveIcon>
-                                <S.ToggleSolveLabel>{solveVisibility ? "Скрыть": "Показать"}</S.ToggleSolveLabel>
-                            </S.ToggleSolveButton>
+                                <S.ToggleVisibilityIcon src={solveVisibility ?  eyeSlashedIcon : eyeIcon}></S.ToggleVisibilityIcon>
+                                <S.ToggleVisibilityLabel>{solveVisibility ? "Скрыть": "Показать"}</S.ToggleVisibilityLabel>
+                            </S.ToggleVisibilityButton>
                         </S.SolveHeader>
 
                         <S.SolveBlocks>
@@ -176,34 +179,49 @@ function GeneratorPage () {
                 {/* =================  History  ================= */}
 
                 <S.Block>
-                    <S.SubTitle>История</S.SubTitle>
-                    {history.length === 0 ? (
-                        <div>История пока пуста</div>
-                    ) : (
-                        history.map(({ id, coefficients: { a, b, c }, solution }) => {
-                            const answer = solution.roots === null
-                                ? 'x\\in\\mathbb{R}'
-                                : solution.roots.length === 0
-                                    ? '\\text{Корней нет}'
-                                    : solution.roots
-                                        .map((root, index) => `x_{${index + 1}}=${formatRoot(root)}`)
-                                        .join(', ');
+                    <S.SolveHeader>
+                        <div></div>
+                        <S.SubTitle>История</S.SubTitle>
+                        <S.ToggleVisibilityButton
+                                className={historyVisibilityButtonRippling ? 'ripple' : ''}
+                                onClick={handleHistoryVisibilityToggle}
+                            >
+                                <S.ToggleVisibilityIcon src={historyVisibility ?  eyeSlashedIcon : eyeIcon}></S.ToggleVisibilityIcon>
+                                <S.ToggleVisibilityLabel>{historyVisibility ? "Скрыть": "Показать"}</S.ToggleVisibilityLabel>
+                        </S.ToggleVisibilityButton>
+                    </S.SolveHeader>
+                    
+                    <S.HistoryContent $visible={historyVisibility}>
+                        <div id="equation-history-content">
+                            {history.length === 0 ? (
+                                <div>История пока пуста</div>
+                            ) : (
+                                history.map(({ id, coefficients: { a, b, c }, solution }) => {
+                                    const answer = solution.roots === null
+                                        ? 'x\\in\\mathbb{R}'
+                                        : solution.roots.length === 0
+                                            ? '\\text{Корней нет}'
+                                            : solution.roots
+                                                .map((root, index) => `x_{${index + 1}}=${formatRoot(root)}`)
+                                                .join(', ');
 
-                            return (
-                                <S.HistoryRow key={id}>
-                                    <S.EquationRow>
-                                        <AIMarkdown
-                                            content={`$$${a}x^2${b >= 0 ? '+' : ''}${b}x${c >= 0 ? '+' : ''}${c}=0$$`}
-                                            fontSize="inherit"
-                                        />
-                                    </S.EquationRow>
-                                    <S.AnswerRow>
-                                        <AIMarkdown content={`$$${answer}$$`} fontSize="inherit" />
-                                    </S.AnswerRow>
-                                </S.HistoryRow>
-                            );
-                        })
-                    )}
+                                    return (
+                                        <S.HistoryRow key={id}>
+                                            <S.EquationRow>
+                                                <AIMarkdown
+                                                    content={`$$${a}x^2${b >= 0 ? '+' : ''}${b}x${c >= 0 ? '+' : ''}${c}=0$$`}
+                                                    fontSize="inherit"
+                                                />
+                                            </S.EquationRow>
+                                            <S.AnswerRow>
+                                                <AIMarkdown content={`$$${answer}$$`} fontSize="inherit" />
+                                            </S.AnswerRow>
+                                        </S.HistoryRow>
+                                    );
+                                })
+                            )}
+                        </div>
+                    </S.HistoryContent>
                 </S.Block>
             </S.WorkSpace>
         </S.Window>

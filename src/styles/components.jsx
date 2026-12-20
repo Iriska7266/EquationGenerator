@@ -175,6 +175,7 @@ export const SolveHeader = styled.div`
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
+    column-gap: 15px;
 `
 
 export const SubTitle = styled.div`
@@ -184,7 +185,7 @@ export const SubTitle = styled.div`
     justify-self: center;
 `
 
-export const ToggleSolveButton = styled(Button)`
+export const ToggleVisibilityButton = styled(Button)`
     display: flex;
     align-items: center;
     justify-self: end;
@@ -196,11 +197,11 @@ export const ToggleSolveButton = styled(Button)`
     gap: 7px;
 `
 
-export const ToggleSolveIcon = styled.img`
+export const ToggleVisibilityIcon = styled.img`
     width: 20px;
 `
 
-export const ToggleSolveLabel = styled.div`
+export const ToggleVisibilityLabel = styled.div`
     font-family: PoppinsRegular;
     font-weight: normal;
     font-size: 16px;
@@ -257,6 +258,21 @@ export const Solve = styled.div`
 
     & > div {
         text-align: center;
+    }
+`
+
+export const HistoryContent = styled.div`
+    grid-template-rows: ${({ $visible }) => ($visible ? '1fr' : '0fr')};
+    opacity: ${({ $visible }) => ($visible ? 1 : 0)};
+    transition: grid-template-rows 0.3s ease, opacity 0.3s ease;
+
+    & > div {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        min-height: 0;
+        overflow: hidden;
     }
 `
 

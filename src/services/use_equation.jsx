@@ -68,7 +68,7 @@ export const useEquationGenerator = (onGenerated) => {
     };
 };
 
-export const useSolveVisibility = () => {
+export const useVisibility = () => {
     const [visible, setVisible] = useState(false);
     const [buttonRippling, setButtonRippling] = useState(false);
 
@@ -112,14 +112,17 @@ export const useEquationHistory = () => {
 export const useEquation = () => {
     const equationHistory = useEquationHistory();
     const generator = useEquationGenerator(equationHistory.addEquation);
-    const visibility = useSolveVisibility();
+    const solveVisibility = useVisibility();
+    const historyVisibility = useVisibility();
 
     return {
         ...generator,
-        ...visibility,
         ...equationHistory,
-        solveVisibility: visibility.visible,
-        solveVisibilityButtonRippling: visibility.buttonRippling,
-        handleSolveVisibilityToggle: visibility.handleVisibilityToggle,
+        solveVisibility: solveVisibility.visible,
+        solveVisibilityButtonRippling: solveVisibility.buttonRippling,
+        handleSolveVisibilityToggle: solveVisibility.handleVisibilityToggle,
+        historyVisibility: historyVisibility.visible,
+        historyVisibilityButtonRippling: historyVisibility.buttonRippling,
+        handleHistoryVisibilityToggle: historyVisibility.handleVisibilityToggle,
     };
 };
