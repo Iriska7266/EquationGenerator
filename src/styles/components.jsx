@@ -25,33 +25,52 @@ export const NavBar = styled.span`
     font-size: 16px;
 `
 
-export const InactiveNavButton = styled.div`
-    display: flex;
-    flex-direction: column;
-    width: 93px;
-    height: 80px;
-    align-items: center;
-    justify-content: center;
-    border-radius: var(--button-corner-radius);
+export const Button = styled.button`
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    padding: 0;
+    border: none;
+    background: transparent;
 
     &:hover {
         box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    };
+
+    &::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 100%;
+        aspect-ratio: 1;
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 50%;
+        transform: translate(-50%, -50%) scale(0);
+        pointer-events: none;
+    };
+
+    &.ripple::after {
+        animation: ${ripple} 0.6s ease-out;
     };
 `
 
-export const ActiveNavButton = styled.div`
+export const NavButton = styled(Button)`
     display: flex;
     flex-direction: column;
     width: 93px;
     height: 80px;
     align-items: center;
     justify-content: center;
-    background-color: var(--active-button-color);
     border-radius: var(--button-corner-radius);
+`
 
-    &:hover {
-        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
-    };
+export const InactiveNavButton = styled(NavButton)``
+
+export const ActiveNavButton = styled(NavButton)`
+    background-color: var(--active-button-color);
 `
 
 export const InactiveIcon = styled.img`
@@ -98,41 +117,18 @@ export const EquationArea = styled.span`
     gap: 35px;
 `
 
-export const GenerateEquationButton = styled.button`
-    position: relative;
+export const GenerateEquationButton = styled(Button)`
     padding: 10px 20px;
     font-family: PoppinsSemiBold;
     font-weight: bold;
     font-size: 28px;
     color: var(--color-soft-white);
-    overflow: hidden;
-    cursor: pointer;
 
     background-color: var(--color-main-orange);
     border-radius: var(--button-corner-radius);
+    border-color: var(--color-black);
     border-style: solid;
     border-width: 1px;
-
-    &:hover {
-        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
-    };
-
-    &::after {
-        content: '';
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        width: 100%;
-        aspect-ratio: 1;
-        background: rgba(255, 255, 255, 0.5);
-        border-radius: 50%;
-        transform: translate(-50%, -50%) scale(0);
-        pointer-events: none;
-    };
-
-    &.ripple::after {
-        animation: ${ripple} 0.6s ease-out;
-    };
 `
 
 export const EquationField = styled.div`
@@ -188,38 +184,16 @@ export const SubTitle = styled.div`
     justify-self: center;
 `
 
-export const ToggleSolveButton = styled.button`
-    position: relative;
+export const ToggleSolveButton = styled(Button)`
     display: flex;
     align-items: center;
     justify-self: end;
-    overflow: hidden;
-    cursor: pointer;
+
     background-color: inherit;
     border-style: None;
     border-radius: 10px;
+    padding: 5px;
     gap: 7px;
-
-    &:hover {
-        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
-    };
-
-    &::after {
-        content: '';
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        width: 100%;
-        aspect-ratio: 1;
-        background: rgba(255, 255, 255, 0.5);
-        border-radius: 50%;
-        transform: translate(-50%, -50%) scale(0);
-        pointer-events: none;
-    };
-
-    &.ripple::after {
-        animation: ${ripple} 0.6s ease-out;
-    };
 `
 
 export const ToggleSolveIcon = styled.img`
