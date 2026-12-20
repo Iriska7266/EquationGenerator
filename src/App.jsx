@@ -4,11 +4,8 @@ import starsIcon from './assets/svg/stars-icon.svg'
 import eyeIcon from './assets/svg/eye.svg'
 import eyeSlashedIcon from './assets/svg/eye-slash.svg'
 
-import { calculateEquationSolution } from './services/utils'
-
-import { useState } from 'react'
+import { useEquation } from './services/use_equation'
 import * as S from './styles/components'
-import { getRandomWithPrecision } from "use-rng";
 
 import '@ai-react-markdown/core/typography/default.css';
 import 'katex/dist/katex.min.css';
@@ -20,60 +17,18 @@ const formatCoefficient = (value) => value < 0 ? `(${value})` : `${value}`;
 
 
 function GeneratorPage () {
-
-    const [aTerm, setATerm] = useState()
-    const [bTerm, setBTerm] = useState()
-    const [cTerm, setCTerm] = useState()
-
-    const [solution, setSolution] = useState(null);
-
-    const termLimit = 30;
-
-    const generateTerms = async () => {
-        const seedPair = {
-            clientSeed: crypto.randomUUID(),
-            serverSeed: crypto.randomUUID(),
-        };
-        const terms = await Promise.all(
-            [0, 1, 2].map((nonce) =>
-                getRandomWithPrecision(
-                    { ...seedPair, nonce },
-                    -termLimit,
-                    termLimit,
-                    0
-                )
-            )
-        );
-
-        setATerm(terms[0]);
-        setBTerm(terms[1]);
-        setCTerm(terms[2]);
-        setSolution(calculateEquationSolution(terms[0], terms[1], terms[2]));
-    };
-
-    const [generateButtonRippling, setGenerateButtonRippling] = useState(false);
-
-    const handleGenerateButtonClick = async (e) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        e.currentTarget.style.setProperty('--x', `${e.clientX - rect.left}px`);
-        e.currentTarget.style.setProperty('--y', `${e.clientY - rect.top}px`);
-        setGenerateButtonRippling(true);
-        setTimeout(() => setGenerateButtonRippling(false), 600);
-        await generateTerms();
-    };
-
-    const [solveVisibility, setVisible] = useState(false);
-    const [solveVisibilityButtonRippling, setSolveVisibilityButtonRippling] = useState(false);
-
-    const handleSolveVisibilityToggle = (e) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        e.currentTarget.style.setProperty('--x', `${e.clientX - rect.left}px`);
-        e.currentTarget.style.setProperty('--y', `${e.clientY - rect.top}px`);
-        setSolveVisibilityButtonRippling(true);
-        setTimeout(() => setSolveVisibilityButtonRippling(false), 600);
-
-        setVisible((v) => !v);
-    };
+    const {
+        aTerm,
+        bTerm,
+        cTerm,
+        solution,
+        generateButtonRippling,
+        handleGenerateButtonClick,
+        solveVisibility,
+        solveVisibilityButtonRippling,
+        handleSolveVisibilityToggle,
+        history,
+    } = useEquation();
 
     return (
         <S.Window>
@@ -222,15 +177,33 @@ function GeneratorPage () {
 
                 <S.Block>
                     <S.SubTitle>История</S.SubTitle>
-                    <S.HistoryRow>
-                        <S.EquationRow><AIMarkdown content={'$$12x^2+34x+56=0$$'} fontSize="inherit" /></S.EquationRow><S.AnswerRow><AIMarkdown content={`$$x_1=123, x_2=456$$`} fontSize="inherit" /></S.AnswerRow>
-                    </S.HistoryRow>
-                    <S.HistoryRow>
-                        <S.EquationRow><AIMarkdown content={'$$12x^2-34x+56=0$$'} fontSize="inherit" /></S.EquationRow><S.AnswerRow><AIMarkdown content={'$$x_1=123, x_2=456$$'} fontSize="inherit" /></S.AnswerRow>
-                    </S.HistoryRow>
-                    <S.HistoryRow>
-                        <S.EquationRow><AIMarkdown content={'$$-12x^2+34x-56=0$$'} fontSize="inherit" /></S.EquationRow><S.AnswerRow><AIMarkdown content={'$$x_1=123, x_2=456$$'} fontSize="inherit" /></S.AnswerRow>
-                    </S.HistoryRow>
+                    {history.length === 0 ? (
+                        <div>История пока пуста</div>
+                    ) : (
+                        history.map(({ id, coefficients: { a, b, c }, solution }) => {
+                            const answer = solution.roots === null
+                                ? 'x\\in\\mathbb{R}'
+                                : solution.roots.length === 0
+                                    ? '\\text{Корней нет}'
+                                    : solution.roots
+                                        .map((root, index) => `x_{${index + 1}}=${formatRoot(root)}`)
+                                        .join(', ');
+
+                            return (
+                                <S.HistoryRow key={id}>
+                                    <S.EquationRow>
+                                        <AIMarkdown
+                                            content={`$$${a}x^2${b >= 0 ? '+' : ''}${b}x${c >= 0 ? '+' : ''}${c}=0$$`}
+                                            fontSize="inherit"
+                                        />
+                                    </S.EquationRow>
+                                    <S.AnswerRow>
+                                        <AIMarkdown content={`$$${answer}$$`} fontSize="inherit" />
+                                    </S.AnswerRow>
+                                </S.HistoryRow>
+                            );
+                        })
+                    )}
                 </S.Block>
             </S.WorkSpace>
         </S.Window>
