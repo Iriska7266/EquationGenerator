@@ -1,4 +1,4 @@
-import AIMarkdown from '@ai-react-markdown/core';
+import AIMarkdown from '@ai-markdown/react';
 
 
 import { formatCoefficient, formatRoot } from "../services/utils";

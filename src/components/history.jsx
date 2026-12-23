@@ -1,5 +1,5 @@
 import {HistoryRow, EquationRow, AnswerRow} from '../styles/components'
-import AIMarkdown from '@ai-react-markdown/core';
+import AIMarkdown from '@ai-markdown/react';
 import { formatRoot } from '../services/utils';
 
 

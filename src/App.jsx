@@ -7,7 +7,7 @@ import eyeSlashedIcon from './assets/svg/eye-slash.svg'
 import { useEquation } from './services/use_equation'
 import * as S from './styles/components'
 
-import '@ai-react-markdown/core/typography/default.css';
+import '@ai-markdown/styles/markdown.css';
 import 'katex/dist/katex.min.css';
 import { Equation } from './components/equation'
 import { SolutionContent } from './components/solution'
