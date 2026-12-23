@@ -46,7 +46,9 @@ export const useEquationGenerator = (onGenerated) => {
         const solution = calculateEquationSolution(aTerm, bTerm, cTerm);
 
         setEquation({ aTerm, bTerm, cTerm, solution });
-        onGenerated?.(aTerm, bTerm, cTerm, solution);
+        if (onGenerated != null) {
+            onGenerated(aTerm, bTerm, cTerm, solution);
+        };
     };
 
     const handleGenerateButtonClick = async (e) => {

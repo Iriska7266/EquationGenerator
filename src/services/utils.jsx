@@ -1,3 +1,7 @@
+export const formatRoot = (root) => Number(root.toFixed(4)).toString();
+export const formatCoefficient = (value) => value < 0 ? `(${value})` : `${value}`;
+
+
 export const calculateEquationSolution = (a, b, c) => {
     if (a === 0) {
         if (b === 0) {
